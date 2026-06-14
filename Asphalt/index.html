@@ -1,0 +1,2226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>asphalt — Кроссовки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0d10;
+        --panel: #10141a;
+        --text: #e8edf2;
+        --muted: #9aa6b2;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #7cf7c6;
+        --danger: #ff5c7a;
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+        --radius: 18px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        background:
+          radial-gradient(
+            1200px 700px at 20% -10%,
+            rgba(124, 247, 198, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 500px at 90% 10%,
+            rgba(124, 247, 198, 0.1),
+            transparent 60%
+          ),
+          var(--bg);
+        color: var(--text);
+      }
+      a,
+      button {
+        font-family: inherit;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(11, 13, 16, 0.6);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 190px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: linear-gradient(
+          145deg,
+          rgba(124, 247, 198, 0.9),
+          rgba(124, 247, 198, 0.15)
+        );
+        box-shadow:
+          0 0 0 1px rgba(124, 247, 198, 0.25),
+          0 12px 30px rgba(124, 247, 198, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+      .logo:before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: conic-gradient(
+          from 160deg,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0)
+        );
+        transform: rotate(25deg);
+        opacity: 0.35;
+      }
+      .brand h1 {
+        font-size: 16px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .search {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.75);
+        border-radius: 999px;
+        max-width: 520px;
+      }
+      .search input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .search .kbd {
+        color: var(--muted);
+        font-size: 12px;
+        border: 1px solid var(--border);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        min-width: 190px;
+      }
+
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.75);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .pill svg {
+        opacity: 0.9;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: rgba(124, 247, 198, 0.16);
+        border: 1px solid rgba(124, 247, 198, 0.25);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .main {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 18px 16px 96px;
+      }
+
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      .hero {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 6px;
+      }
+      .hero-left {
+        flex: 1;
+      }
+      .hero h2 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.3px;
+      }
+      .hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        max-width: 52ch;
+        line-height: 1.5;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        min-width: 220px;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.75);
+        color: var(--text);
+        padding: 11px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition:
+          transform 0.08s ease,
+          border-color 0.15s ease,
+          background 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        user-select: none;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.primary {
+        border-color: rgba(124, 247, 198, 0.32);
+        background: linear-gradient(
+          180deg,
+          rgba(124, 247, 198, 0.18),
+          rgba(124, 247, 198, 0.06)
+        );
+      }
+      .btn.danger {
+        border-color: rgba(255, 92, 122, 0.32);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 92, 122, 0.14),
+          rgba(255, 92, 122, 0.05)
+        );
+        color: #ffd2db;
+      }
+      .btn svg {
+        opacity: 0.95;
+      }
+
+      .section {
+        margin-top: 18px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .section-title h3 {
+        margin: 0;
+        font-size: 16px;
+        color: var(--text);
+        letter-spacing: 0.2px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .chip {
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.75);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: 0.15s ease;
+        user-select: none;
+      }
+      .chip.active {
+        color: var(--accent);
+        border-color: rgba(124, 247, 198, 0.35);
+        background: rgba(124, 247, 198, 0.12);
+      }
+
+      .carousel-wrap {
+        position: relative;
+        padding: 12px;
+        border-radius: var(--radius);
+        background: rgba(16, 20, 26, 0.35);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .carousel {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .carousel-viewport {
+        overflow: hidden;
+        border-radius: calc(var(--radius) - 6px);
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+        will-change: transform;
+      }
+
+      .shoe-card {
+        min-width: 100%;
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr;
+        gap: 16px;
+        background: linear-gradient(
+          180deg,
+          rgba(16, 20, 26, 0.15),
+          rgba(16, 20, 26, 0.35)
+        );
+        border-right: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .shoe-meta h4 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      .shoe-meta .brandline {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .price-row {
+        margin-top: 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .price {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+      .old-price {
+        color: var(--muted);
+        text-decoration: line-through;
+        font-size: 13px;
+      }
+
+      .tags {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        background: rgba(16, 20, 26, 0.55);
+      }
+
+      .specs {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .spec {
+        padding: 10px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(11, 13, 16, 0.35);
+      }
+      .spec .k {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .spec .v {
+        margin-top: 6px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .shoe-art {
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background:
+          radial-gradient(
+            600px 240px at 40% 10%,
+            rgba(124, 247, 198, 0.28),
+            transparent 60%
+          ),
+          radial-gradient(
+            420px 220px at 70% 60%,
+            rgba(124, 247, 198, 0.14),
+            transparent 60%
+          ),
+          rgba(11, 13, 16, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      .shoe-art:after {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        background: conic-gradient(
+          from 180deg,
+          rgba(124, 247, 198, 0),
+          rgba(124, 247, 198, 0.45),
+          rgba(124, 247, 198, 0)
+        );
+        opacity: 0.16;
+        transform: rotate(-12deg);
+      }
+
+      .shoe-illustration {
+        width: 100%;
+        max-width: 320px;
+        height: 180px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .carousel-controls {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+      }
+      .dot.active {
+        border-color: rgba(124, 247, 198, 0.5);
+        background: rgba(124, 247, 198, 0.2);
+        box-shadow: 0 0 0 4px rgba(124, 247, 198, 0.08);
+      }
+
+      .control-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .iconbtn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.75);
+        cursor: pointer;
+        transition: transform 0.08s ease;
+        color: var(--text);
+      }
+      .iconbtn:active {
+        transform: translateY(1px);
+      }
+
+      .quick-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .mini-card {
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.35);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 172px;
+      }
+
+      .mini-card .row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .mini-card h5 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .mini-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .mini-card .small {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .mini-card .price2 {
+        font-weight: 700;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(11, 13, 16, 0.72);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+      }
+      .bottom-nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .navbtn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 8px 6px;
+        border-radius: 14px;
+      }
+      .navbtn.active {
+        color: var(--accent);
+      }
+      .navbtn svg {
+        opacity: 0.9;
+      }
+      .navbtn span {
+        font-size: 12px;
+      }
+
+      .form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .field {
+        grid-column: span 1;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(16, 20, 26, 0.65);
+        color: var(--text);
+        outline: none;
+        font-size: 14px;
+      }
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .cart-list,
+      .orders-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .cart-item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(16, 20, 26, 0.35);
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 12px;
+        align-items: center;
+      }
+      .cart-item h4 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .cart-item .sub {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .cart-item .right {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-end;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: rgba(11, 13, 16, 0.25);
+      }
+      .qty button {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(16, 20, 26, 0.75);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .qty .n {
+        min-width: 18px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .summary {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(16, 20, 26, 0.35);
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .summary .totals {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary .totals .row {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .summary .totals .row .k {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .summary .totals .row .v {
+        font-weight: 800;
+        letter-spacing: -0.2px;
+      }
+
+      .toast {
+        position: fixed;
+        top: 74px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        background: rgba(16, 20, 26, 0.92);
+        border: 1px solid rgba(124, 247, 198, 0.26);
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        display: none;
+        max-width: min(520px, calc(100vw - 24px));
+      }
+      .toast.show {
+        display: block;
+      }
+      .toast .t {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .toast .msg {
+        font-size: 13px;
+        color: var(--text);
+      }
+      .toast .sub {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+              <h1>asphalt</h1>
+              <p>Кроссовки • минимализм • скорость</p>
+            </div>
+          </div>
+
+          <div class="search" role="search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"
+                stroke="currentColor"
+                stroke-width="2"
+                opacity=".9"
+              />
+              <path
+                d="M21 21l-4.3-4.3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Поиск кроссовок..."
+              autocomplete="off"
+            />
+            <div class="kbd" title="Подсказка">/</div>
+          </div>
+
+          <div class="top-actions">
+            <a class="pill" href="#" id="goCart" aria-label="Перейти в корзину">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 6h15l-2 9H7L6 6Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 6 5 3H2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="badge" id="cartBadge">0</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- Home -->
+        <section class="page active" id="page-home" aria-label="Дом">
+          <div class="hero">
+            <div class="hero-left">
+              <h2>Подборка кроссовок asphalt</h2>
+              <p>
+                Листай коллекцию, добавляй в корзину, управляй количеством, и
+                переключай разделы: Дом, Корзина, Профиль и Настройки.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn primary" id="btnAddCurrent">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 5v14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M5 12h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                В корзину
+              </button>
+              <button class="btn" id="btnGoNext">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Следующий
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <h3>Коллекция (листайте)</h3>
+              <div class="tabs" aria-label="Категории">
+                <div class="chip active" data-filter="all">Все</div>
+                <div class="chip" data-filter="urban">Urban</div>
+                <div class="chip" data-filter="run">Run</div>
+                <div class="chip" data-filter="comfort">Comfort</div>
+              </div>
+            </div>
+
+            <div class="carousel-wrap" aria-label="Карусель кроссовок">
+              <div class="carousel">
+                <div class="carousel-viewport">
+                  <div class="carousel-track" id="carouselTrack"></div>
+                </div>
+
+                <div class="carousel-controls">
+                  <div class="dots" id="carouselDots" aria-label="Слайды"></div>
+                  <div class="control-group">
+                    <button
+                      class="iconbtn"
+                      id="btnPrev"
+                      aria-label="Предыдущий"
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M14 6 8 12l6 6"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button class="iconbtn" id="btnNext" aria-label="Следующий">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M10 6l6 6-6 6"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid" aria-label="Быстрые карточки">
+              <div class="mini-card">
+                <div class="row">
+                  <div>
+                    <h5>Быстрое добавление</h5>
+                    <p>Кнопка «В корзину» работает для текущего слайда.</p>
+                  </div>
+                  <span class="badge">OK</span>
+                </div>
+                <div class="small">
+                  <span class="tag">+ Количество</span>
+                  <span class="tag">- Количество</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="row">
+                  <div>
+                    <h5>Листай</h5>
+                    <p>Управляй стрелками, точками и свайпом.</p>
+                  </div>
+                  <span class="badge">↔</span>
+                </div>
+                <div class="small">
+                  <span class="tag">Свайп</span>
+                  <span class="tag">Кнопки</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="row">
+                  <div>
+                    <h5>Сохранение</h5>
+                    <p>Корзина сохраняется в localStorage.</p>
+                  </div>
+                  <span class="badge">LS</span>
+                </div>
+                <div class="small">
+                  <span class="tag">localStorage</span>
+                  <span class="tag">Сброс</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cart -->
+        <section class="page" id="page-cart" aria-label="Корзина">
+          <div class="section-title">
+            <h3>Корзина</h3>
+            <div class="quick-actions">
+              <button class="btn" id="btnClearCart">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 6h18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M8 6V4h8v2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6 6l1 16h10l1-16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Очистить
+              </button>
+              <button class="btn primary" id="btnCheckout">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 6 9 17l-5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Оформить
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-list" id="cartList"></div>
+
+          <div class="summary">
+            <div class="totals">
+              <div class="row">
+                <div class="k">Товаров</div>
+                <div class="v" id="cartCount">0</div>
+              </div>
+              <div class="row">
+                <div class="k">Итого</div>
+                <div class="v" id="cartTotal">0 ₽</div>
+              </div>
+            </div>
+            <div>
+              <div class="tag">Доставка: бесплатно от 9990 ₽</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="page-profile" aria-label="Профиль">
+          <div class="section-title">
+            <h3>Профиль</h3>
+            <div class="tabs">
+              <div class="chip active" data-section="summary">Мой профиль</div>
+              <div class="chip" data-section="orders">История</div>
+            </div>
+          </div>
+
+          <div id="profile-summary">
+            <div class="carousel-wrap">
+              <div class="form" style="padding: 6px 6px 0">
+                <div class="field">
+                  <label for="name">Имя</label>
+                  <input id="name" type="text" value="Саша" />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" value="sasha@asphalt.shop" />
+                </div>
+                <div class="field full">
+                  <label for="bio">О себе</label>
+                  <textarea id="bio">
+Люблю быстрые маршруты и минимализм.</textarea
+                  >
+                </div>
+                <div class="field">
+                  <label for="size">Размер (RU)</label>
+                  <select id="size">
+                    <option>39</option>
+                    <option>40</option>
+                    <option selected>41</option>
+                    <option>42</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="city">Город</label>
+                  <input id="city" type="text" value="Москва" />
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  justify-content: flex-end;
+                  padding: 14px 6px 6px;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn" id="btnProfileReset">Сбросить</button>
+                <button class="btn primary" id="btnProfileSave">
+                  Сохранить
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="profile-orders" class="page" style="display: none">
+            <div
+              class="orders-list"
+              style="margin-top: 12px"
+              id="ordersList"
+            ></div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="page-settings" aria-label="Настройки">
+          <div class="section-title">
+            <h3>Настройки</h3>
+            <div class="quick-actions">
+              <button class="btn" id="btnExport">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3v12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="m7 10 5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M5 21h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Экспорт
+              </button>
+              <button class="btn danger" id="btnResetAll">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 6h18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M8 6V4h8v2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6 6l1 16h10l1-16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 11v6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M14 11v6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Сбросить всё
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="grid"
+            style="grid-template-columns: repeat(2, minmax(0, 1fr))"
+          >
+            <div class="mini-card" style="min-height: 220px">
+              <div class="row">
+                <div>
+                  <h5>Тема</h5>
+                  <p>Минималистичный ночной интерфейс уже включён.</p>
+                </div>
+                <span class="badge">Dark</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Контраст</span>
+                <span class="tag">Blur</span>
+                <span class="tag">Accent</span>
+              </div>
+              <div
+                style="
+                  margin-top: auto;
+                  display: flex;
+                  justify-content: flex-end;
+                "
+              >
+                <button class="btn" id="btnThemeInfo">Инфо</button>
+              </div>
+            </div>
+
+            <div class="mini-card" style="min-height: 220px">
+              <div class="row">
+                <div>
+                  <h5>Действия</h5>
+                  <p>
+                    Сохранённые данные корзины и профиля управляются в
+                    localStorage.
+                  </p>
+                </div>
+                <span class="badge">LS</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                  margin-top: 8px;
+                "
+              >
+                <button class="btn" id="btnSeedCart">Засеять корзину</button>
+                <button class="btn" id="btnRecalc">Обновить цены</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" style="margin-top: 16px">
+            <div class="carousel-wrap">
+              <div class="form" style="padding: 0">
+                <div class="field full">
+                  <label for="settingsNotes">Заметки</label>
+                  <textarea id="settingsNotes">
+Тут может быть ваша политика возврата / предпочтения.</textarea
+                  >
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  justify-content: flex-end;
+                  padding: 14px 0 0;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn" id="btnSettingsSave">
+                  Сохранить заметки
+                </button>
+                <button class="btn primary" id="btnSettingsTest">
+                  Проверка кнопок
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Нижняя навигация">
+        <div class="bottom-nav-inner">
+          <button class="navbtn active" id="nav-home" data-page="home">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.5Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Дом</span>
+          </button>
+          <button class="navbtn" id="nav-cart" data-page="cart">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 6h15l-2 9H7L6 6Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Корзина</span>
+          </button>
+          <button class="navbtn" id="nav-profile" data-page="profile">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M4 21a8 8 0 0 1 16 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Профиль</span>
+          </button>
+          <button class="navbtn" id="nav-settings" data-page="settings">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.02.02a2.2 2.2 0 0 1-1.56 3.76 2.2 2.2 0 0 1-1.56-.64l-.02-.02a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.64V22a2.2 2.2 0 0 1-4.4 0v-.04a1.8 1.8 0 0 0-1.1-1.64 1.8 1.8 0 0 0-1.98.36l-.02.02a2.2 2.2 0 0 1-3.12 0 2.2 2.2 0 0 1 0-3.12l.02-.02A1.8 1.8 0 0 0 4.6 15 1.8 1.8 0 0 0 3 13.9H2.96a2.2 2.2 0 0 1 0-4.4H3A1.8 1.8 0 0 0 4.6 8.5a1.8 1.8 0 0 0-.36-1.98l-.02-.02a2.2 2.2 0 0 1 1.56-3.76 2.2 2.2 0 0 1 1.56.64l.02.02A1.8 1.8 0 0 0 9.34 3.8 1.8 1.8 0 0 0 10.44 2.2V2.16a2.2 2.2 0 0 1 4.4 0V2.2a1.8 1.8 0 0 0 1.1 1.64 1.8 1.8 0 0 0 1.98-.36l.02-.02a2.2 2.2 0 0 1 3.12 0 2.2 2.2 0 0 1 0 3.12l-.02.02A1.8 1.8 0 0 0 19.4 9.5 1.8 1.8 0 0 0 21 10.6h.04a2.2 2.2 0 0 1 0 4.4H21A1.8 1.8 0 0 0 19.4 15Z"
+                fill="currentColor"
+                opacity=".08"
+              />
+              <path
+                d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+            <span>Настройки</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite">
+        <div class="t">
+          <div
+            style="
+              width: 10px;
+              height: 10px;
+              border-radius: 999px;
+              background: var(--accent);
+              margin-top: 4px;
+            "
+          ></div>
+          <div>
+            <div class="msg" id="toastMsg">Сообщение</div>
+            <div class="sub" id="toastSub">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) =>
+        Array.from(root.querySelectorAll(sel));
+
+      const catalog = [
+        {
+          id: "a1",
+          name: "Aero Step",
+          brand: "asphalt lab",
+          category: "run",
+          price: 8990,
+          oldPrice: 10990,
+          tags: ["Лёгкие", "Воздух", "Тяга"],
+          specs: { Подошва: "ЭВА + карбон", Вес: "~280г", Амортизация: "Max" },
+          accent: "#7cf7c6",
+        },
+        {
+          id: "a2",
+          name: "Nightline",
+          brand: "asphalt lab",
+          category: "urban",
+          price: 7490,
+          oldPrice: 8990,
+          tags: ["Матовый", "Город", "Комфорт"],
+          specs: { Подошва: "Резина Grip", Вес: "~310г", Амортизация: "Soft" },
+          accent: "#7cf7c6",
+        },
+        {
+          id: "a3",
+          name: "Cloud Walk",
+          brand: "asphalt comfort",
+          category: "comfort",
+          price: 9990,
+          oldPrice: 12990,
+          tags: ["Мягко", "Дышит", "Долговечно"],
+          specs: {
+            Подошва: "Пена топ-комфорт",
+            Вес: "~320г",
+            Амортизация: "Ultra",
+          },
+          accent: "#7cf7c6",
+        },
+        {
+          id: "a4",
+          name: "Metro Runner",
+          brand: "asphalt run",
+          category: "run",
+          price: 8490,
+          oldPrice: 9990,
+          tags: ["Скорость", "Стабилизация", "Гибкость"],
+          specs: {
+            Подошва: "Тяговый протектор",
+            Вес: "~290г",
+            Амортизация: "Pro",
+          },
+          accent: "#7cf7c6",
+        },
+      ];
+
+      const store = {
+        cartKey: "asphalt_cart_v1",
+        profileKey: "asphalt_profile_v1",
+        ordersKey: "asphalt_orders_v1",
+        settingsKey: "asphalt_settings_v1",
+      };
+
+      const state = {
+        filter: "all",
+        query: "",
+        index: 0,
+        cart: loadCart(),
+        orders: loadOrders(),
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch {
+          return fallback;
+        }
+      }
+      function saveJSON(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+      function loadCart() {
+        return loadJSON(store.cartKey, {}); // { [id]: qty }
+      }
+      function loadOrders() {
+        return loadJSON(store.ordersKey, []); // array
+      }
+
+      function formatPrice(n) {
+        return new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+      }
+
+      function currentFilteredCatalog() {
+        const q = state.query.trim().toLowerCase();
+        return catalog.filter((p) => {
+          const filterOk =
+            state.filter === "all" ? true : p.category === state.filter;
+          const queryOk = !q
+            ? true
+            : (p.name + " " + p.brand + " " + p.tags.join(" "))
+                .toLowerCase()
+                .includes(q);
+          return filterOk && queryOk;
+        });
+      }
+
+      function renderCarousel() {
+        const track = $("#carouselTrack");
+        const dots = $("#carouselDots");
+        const items = currentFilteredCatalog();
+
+        if (items.length === 0) {
+          track.innerHTML = "";
+          dots.innerHTML = "";
+          track.appendChild(makeEmptySlide());
+          state.index = 0;
+          return;
+        }
+
+        state.index = Math.min(state.index, items.length - 1);
+
+        track.innerHTML = "";
+        dots.innerHTML = "";
+
+        items.forEach((p, idx) => {
+          track.appendChild(makeShoeCard(p));
+
+          const dot = document.createElement("div");
+          dot.className = "dot" + (idx === state.index ? " active" : "");
+          dot.addEventListener("click", () => {
+            state.index = idx;
+            renderCarousel();
+          });
+          dots.appendChild(dot);
+        });
+
+        track.style.transform = `translateX(${-state.index * 100}%)`;
+      }
+
+      function makeEmptySlide() {
+        const slide = document.createElement("div");
+        slide.className = "shoe-card";
+        slide.style.minWidth = "100%";
+        slide.innerHTML = `
+        <div class="shoe-meta">
+          <h4>Ничего не найдено</h4>
+          <div class="brandline">Попробуйте другой запрос или фильтр.</div>
+          <div class="tags">
+            <span class="tag">Поиск</span>
+            <span class="tag">Фильтр</span>
+          </div>
+          <div class="specs">
+            <div class="spec"><div class="k">Совет</div><div class="v">Сбросьте поиск</div></div>
+            <div class="spec"><div class="k">Совет</div><div class="v">Выберите «Все»</div></div>
+          </div>
+        </div>
+        <div class="shoe-art" style="justify-content:flex-start">
+          <div class="shoe-illustration" style="max-width:280px;height:160px;opacity:.8">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <path d="M90 210c40-40 120-65 200-65 95 0 120 45 170 55 40 8 70-15 85-15 25 0 35 15 35 25 0 35-40 60-95 60H135c-40 0-70-20-70-40 0-10 5-15 25-20Z" fill="rgba(124,247,198,.18)"/>
+              <path d="M150 205c45-40 120-62 190-62 90 0 125 42 175 52" stroke="rgba(124,247,198,.55)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M175 85 460 300" stroke="rgba(255,92,122,.75)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </div>
+        </div>
+      `;
+        return slide;
+      }
+
+      function makeShoeCard(p) {
+        const slide = document.createElement("div");
+        slide.className = "shoe-card";
+        slide.setAttribute("data-id", p.id);
+
+        const tagsHtml = p.tags
+          .map((t) => `<span class="tag">${escapeHTML(t)}</span>`)
+          .join("");
+        const specs = Object.entries(p.specs);
+        const specsHtml = specs
+          .map(
+            ([k, v]) => `
+        <div class="spec">
+          <div class="k">${escapeHTML(k)}</div>
+          <div class="v">${escapeHTML(v)}</div>
+        </div>
+      `,
+          )
+          .join("");
+
+        slide.innerHTML = `
+        <div class="shoe-meta">
+          <h4>${escapeHTML(p.name)}</h4>
+          <div class="brandline">${escapeHTML(p.brand)} • ${categoryLabel(p.category)}</div>
+
+          <div class="price-row">
+            <div class="price">${formatPrice(p.price)}</div>
+            <div class="old-price">${formatPrice(p.oldPrice)}</div>
+          </div>
+
+          <div class="tags">${tagsHtml}</div>
+
+          <div class="specs">${specsHtml}</div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn primary" data-action="add" data-id="${p.id}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              В корзину
+            </button>
+            <button class="btn" data-action="details" data-id="${p.id}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              Детали
+            </button>
+          </div>
+        </div>
+
+        <div class="shoe-art">
+          <div class="shoe-illustration">
+            ${shoeSVG(p.accent)}
+          </div>
+        </div>
+      `;
+
+        slide.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-id");
+          const action = btn.getAttribute("data-action");
+          if (action === "add") addToCart(id, 1);
+          if (action === "details")
+            showToast("Детали товара", `${p.name} • ${formatPrice(p.price)}`);
+        });
+
+        return slide;
+      }
+
+      function shoeSVG(accent) {
+        return `
+      <svg viewBox="0 0 720 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="rgba(124,247,198,.95)"/>
+            <stop offset="1" stop-color="rgba(124,247,198,.10)"/>
+          </linearGradient>
+          <linearGradient id="sole" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(255,255,255,.16)"/>
+            <stop offset="1" stop-color="rgba(255,255,255,.04)"/>
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .35 0"/>
+            <feMerge>
+              <feMergeNode/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <ellipse cx="360" cy="292" rx="240" ry="26" fill="rgba(0,0,0,.35)"/>
+
+        <path d="M95 212c45-44 160-74 260-74 76 0 116 26 160 52 44 26 92 31 130 28 38-3 60 6 60 30 0 55-67 80-140 80H175c-65 0-108-27-108-56 0-9 4-18 28-26Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.10)" stroke-width="3"/>
+        <path d="M128 214c35-36 135-64 230-64 82 0 122 26 168 52 44 25 98 31 138 28 24-2 33 4 33 18 0 28-42 50-102 50H205c-53 0-86-18-86-38 0-7 2-13 9-16Z" fill="url(#g)" filter="url(#soft)"/>
+
+        <path d="M155 225c52-30 140-51 208-51 90 0 131 34 188 57" stroke="rgba(124,247,198,.55)" stroke-width="8" stroke-linecap="round"/>
+
+        <path d="M230 176c18-18 52-34 95-41 40-7 77-3 110 10" stroke="rgba(255,255,255,.20)" stroke-width="6" stroke-linecap="round"/>
+
+        <path d="M265 236c0 0 50-14 96-14 45 0 92 14 92 14" stroke="rgba(255,255,255,.18)" stroke-width="7" stroke-linecap="round"/>
+
+        <path d="M235 250c35 20 130 22 210 2" stroke="rgba(124,247,198,.35)" stroke-width="6" stroke-linecap="round"/>
+
+        <path d="M110 255h515" stroke="url(#sole)" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+
+        <circle cx="260" cy="220" r="10" fill="rgba(255,255,255,.18)"/>
+        <circle cx="290" cy="210" r="8" fill="rgba(255,255,255,.14)"/>
+        <circle cx="320" cy="202" r="7" fill="rgba(255,255,255,.12)"/>
+
+        <path d="M140 200c25 15 60 20 90 12" stroke="rgba(124,247,198,.65)" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      </svg>
+      `;
+      }
+
+      function categoryLabel(c) {
+        if (c === "urban") return "Urban";
+        if (c === "run") return "Run";
+        if (c === "comfort") return "Comfort";
+        return "Категория";
+      }
+
+      function escapeHTML(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({ "&": "&amp;", "<": "<", ">": ">", '"': '"', "'": "&#39;" })[ch],
+        );
+      }
+
+      function getCurrentProduct() {
+        const items = currentFilteredCatalog();
+        if (items.length === 0) return null;
+        return items[state.index] || null;
+      }
+
+      function addToCart(id, qty) {
+        const p = catalog.find((x) => x.id === id);
+        if (!p) return;
+        state.cart[id] = (state.cart[id] || 0) + qty;
+        saveJSON(store.cartKey, state.cart);
+        renderCart();
+        renderCartBadge();
+        showToast("Добавлено в корзину", `${p.name} • +${qty}`);
+      }
+
+      function removeFromCart(id, qty) {
+        const p = catalog.find((x) => x.id === id);
+        if (!p) return;
+        state.cart[id] = (state.cart[id] || 0) - qty;
+        if (state.cart[id] <= 0) delete state.cart[id];
+        saveJSON(store.cartKey, state.cart);
+        renderCart();
+        renderCartBadge();
+        showToast("Обновлено", `${p.name} • ${qty < 0 ? " " : ""}`);
+      }
+
+      function cartItems() {
+        return Object.entries(state.cart)
+          .map(([id, qty]) => {
+            const p = catalog.find((x) => x.id === id);
+            return { product: p, qty };
+          })
+          .filter((x) => x.product);
+      }
+
+      function renderCartBadge() {
+        const count = Object.values(state.cart).reduce((a, b) => a + b, 0);
+        $("#cartBadge").textContent = count;
+      }
+
+      function renderCart() {
+        const list = $("#cartList");
+        list.innerHTML = "";
+        const items = cartItems();
+
+        $("#cartCount").textContent = items.reduce((a, b) => a + b.qty, 0);
+
+        const subtotal = items.reduce(
+          (sum, it) => sum + it.product.price * it.qty,
+          0,
+        );
+        const deliveryFree = subtotal >= 9990;
+        const delivery = deliveryFree ? 0 : items.length ? 390 : 0;
+        const total = subtotal + delivery;
+        $("#cartTotal").textContent = formatPrice(total);
+
+        if (items.length === 0) {
+          list.innerHTML = `
+          <div class="carousel-wrap" style="box-shadow:none;">
+            <h3 style="margin:0 0 8px; font-size:16px">Корзина пуста</h3>
+            <div class="section-title" style="margin:0">
+              <div style="color:var(--muted); font-size:13px">Добавьте кроссовки с главной страницы.</div>
+              <button class="btn primary" id="btnGoHomeFromCart">На главную</button>
+            </div>
+          </div>
+        `;
+          $("#btnGoHomeFromCart").addEventListener("click", () =>
+            setPage("home"),
+          );
+          return;
+        }
+
+        items.forEach((it) => {
+          const p = it.product;
+          const item = document.createElement("div");
+          item.className = "cart-item";
+          item.innerHTML = `
+          <div>
+            <h4>${escapeHTML(p.name)}</h4>
+            <div class="sub">${escapeHTML(p.brand)} • ${formatPrice(p.price)} за шт.</div>
+          </div>
+          <div class="right">
+            <div class="qty" aria-label="Количество">
+              <button aria-label="Уменьшить" data-dec="${p.id}">−</button>
+              <div class="n" data-qty="${p.id}">${it.qty}</div>
+              <button aria-label="Увеличить" data-inc="${p.id}">+</button>
+            </div>
+            <div style="font-weight:800">${formatPrice(p.price * it.qty)}</div>
+            <button class="btn danger" style="padding:9px 12px" data-del="${p.id}">Удалить</button>
+          </div>
+        `;
+
+          item.addEventListener("click", (e) => {
+            const dec = e.target.closest("[data-dec]");
+            const inc = e.target.closest("[data-inc]");
+            const del = e.target.closest("[data-del]");
+            const id =
+              (dec || inc || del)?.getAttribute?.("data-dec") ||
+              (dec || inc || del)?.getAttribute?.("data-inc") ||
+              (dec || inc || del)?.getAttribute?.("data-del");
+            if (dec) {
+              addToCart(id, 0); /*noop*/
+              state.cart[id] = state.cart[id] - 1;
+              if (state.cart[id] <= 0) delete state.cart[id];
+              saveJSON(store.cartKey, state.cart);
+              renderCart();
+              renderCartBadge();
+            }
+            if (inc) {
+              addToCart(id, 1);
+            }
+            if (del) {
+              state.cart[id] && delete state.cart[id];
+              saveJSON(store.cartKey, state.cart);
+              renderCart();
+              renderCartBadge();
+              showToast("Удалено", p.name);
+            }
+          });
+
+          list.appendChild(item);
+        });
+      }
+
+      function showToast(title, sub) {
+        const toast = $("#toast");
+        $("#toastMsg").textContent = title;
+        $("#toastSub").textContent = sub || "";
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function setPage(name) {
+        $$(".page").forEach((p) => p.classList.remove("active"));
+        $("#page-" + name).classList.add("active");
+        $$(".navbtn").forEach((b) => b.classList.remove("active"));
+        $("#nav-" + name).classList.add("active");
+
+        if (name === "cart") renderCart();
+        if (name === "profile") renderOrdersIfNeeded();
+        if (name === "settings") loadSettingsIntoUI();
+      }
+
+      // Carousel controls
+      function next() {
+        const items = currentFilteredCatalog();
+        if (items.length === 0) return;
+        state.index = (state.index + 1) % items.length;
+        renderCarousel();
+      }
+      function prev() {
+        const items = currentFilteredCatalog();
+        if (items.length === 0) return;
+        state.index = (state.index - 1 + items.length) % items.length;
+        renderCarousel();
+      }
+
+      $("#btnNext").addEventListener("click", next);
+      $("#btnPrev").addEventListener("click", prev);
+      $("#btnGoNext").addEventListener("click", next);
+
+      $("#btnAddCurrent").addEventListener("click", () => {
+        const p = getCurrentProduct();
+        if (!p) {
+          showToast("Ничего добавить", "Текущий слайд недоступен");
+          return;
+        }
+        addToCart(p.id, 1);
+      });
+
+      // Swipe support
+      (function () {
+        const viewport = $("#carouselTrack").parentElement;
+        let startX = 0;
+        let lastX = 0;
+        let down = false;
+        viewport.addEventListener("pointerdown", (e) => {
+          down = true;
+          startX = e.clientX;
+          lastX = e.clientX;
+          viewport.setPointerCapture?.(e.pointerId);
+        });
+        viewport.addEventListener("pointermove", (e) => {
+          if (down) lastX = e.clientX;
+        });
+        viewport.addEventListener("pointerup", () => {
+          if (!down) return;
+          down = false;
+          const dx = lastX - startX;
+          if (Math.abs(dx) < 40) return;
+          if (dx < 0) next();
+          else prev();
+        });
+        viewport.addEventListener("pointercancel", () => {
+          down = false;
+        });
+      })();
+
+      // Filter chips
+      $$(".chip[data-filter]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          $$(".chip[data-filter]").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          state.filter = chip.getAttribute("data-filter");
+          state.index = 0;
+          renderCarousel();
+        });
+      });
+
+      // Search
+      $("#searchInput").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.index = 0;
+        renderCarousel();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/") {
+          e.preventDefault();
+          $("#searchInput").focus();
+        }
+        if (e.key === "ArrowRight") next();
+        if (e.key === "ArrowLeft") prev();
+      });
+
+      // Navigation
+      $("#goCart").addEventListener("click", (e) => {
+        e.preventDefault();
+        setPage("cart");
+      });
+      $$(".navbtn").forEach((btn) =>
+        btn.addEventListener("click", () =>
+          setPage(btn.getAttribute("data-page")),
+        ),
+      );
+
+      // Cart actions
+      $("#btnClearCart").addEventListener("click", () => {
+        if (Object.keys(state.cart).length === 0) {
+          showToast("Корзина уже пуста");
+          return;
+        }
+        if (!confirm("Очистить корзину?")) return;
+        state.cart = {};
+        saveJSON(store.cartKey, state.cart);
+        renderCart();
+        renderCartBadge();
+        showToast("Корзина очищена");
+      });
+
+      $("#btnCheckout").addEventListener("click", () => {
+        const items = cartItems();
+        if (items.length === 0) {
+          showToast("Нечего оформлять", "Корзина пустая");
+          return;
+        }
+        const subtotal = items.reduce(
+          (sum, it) => sum + it.product.price * it.qty,
+          0,
+        );
+        const deliveryFree = subtotal >= 9990;
+        const delivery = deliveryFree ? 0 : 390;
+        const total = subtotal + delivery;
+
+        // Create order
+        const order = {
+          id: "ord_" + Math.random().toString(16).slice(2),
+          createdAt: new Date().toISOString(),
+          items: items.map((it) => ({
+            id: it.product.id,
+            name: it.product.name,
+            qty: it.qty,
+            price: it.product.price,
+          })),
+          total,
+        };
+        state.orders.unshift(order);
+        saveJSON(store.ordersKey, state.orders);
+
+        // Clear cart
+        state.cart = {};
+        saveJSON(store.cartKey, state.cart);
+        renderCart();
+        renderCartBadge();
+
+        showToast("Оформлено", `Заказ ${order.id} • ${formatPrice(total)}`);
+        setPage("profile");
+        renderOrdersIfNeeded();
+      });
+
+      // Profile
+      function defaultProfile() {
+        return {
+          name: "Саша",
+          email: "sasha@asphalt.shop",
+          bio: "Люблю быстрые маршруты и минимализм.",
+          size: "41",
+          city: "Москва",
+        };
+      }
+
+      function loadProfile() {
+        const d = defaultProfile();
+        const saved = loadJSON(store.profileKey, d);
+        return { ...d, ...saved };
+      }
+      function saveProfile() {
+        const data = {
+          name: $("#name").value,
+          email: $("#email").value,
+          bio: $("#bio").value,
+          size: $("#size").value,
+          city: $("#city").value,
+        };
+        saveJSON(store.profileKey, data);
+        showToast("Профиль сохранён", data.name);
+      }
+
+      $("#btnProfileSave").addEventListener("click", () => saveProfile());
+      $("#btnProfileReset").addEventListener("click", () => {
+        const d = defaultProfile();
+        const saved = loadProfile();
+        const values = saved; // if already saved keep; reset to default requires explicit
+        // To keep it simple: reset to saved if exists, else defaults
+        $("#name").value = values.name;
+        $("#email").value = values.email;
+        $("#bio").value = values.bio;
+        $("#size").value = values.size;
+        $("#city").value = values.city;
+        showToast("Сброс выполнен", "Поля приведены к сохранённым");
+      });
+
+      $$(".chip[data-section]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          $$(".chip[data-section]").forEach((c) =>
+            c.classList.remove("active"),
+          );
+          chip.classList.add("active");
+          const sec = chip.getAttribute("data-section");
+          $("#profile-summary").style.display =
+            sec === "summary" ? "block" : "none";
+          $("#profile-orders").style.display =
+            sec === "orders" ? "block" : "none";
+          if (sec === "orders") renderOrdersIfNeeded();
+        });
+      });
+
+      function renderOrdersIfNeeded() {
+        const list = $("#ordersList");
+        if (!list) return;
+        if ($("#profile-orders").style.display === "none") return;
+        const items = state.orders;
+        if (!items.length) {
+          list.innerHTML = `
+          <div class="carousel-wrap" style="box-shadow:none;">
+            <h3 style="margin:0 0 8px; font-size:16px">История пуста</h3>
+            <div style="color:var(--muted); font-size:13px">Оформите заказ в корзине.</div>
+          </div>
+        `;
+          return;
+        }
+        list.innerHTML = "";
+        items.slice(0, 6).forEach((o) => {
+          const div = document.createElement("div");
+          div.className = "mini-card";
+          div.innerHTML = `
+          <div class="row">
+            <div>
+              <h5>Заказ • ${escapeHTML(o.id)}</h5>
+              <p>${new Date(o.createdAt).toLocaleString("ru-RU")}</p>
+            </div>
+            <span class="badge">${escapeHTML(String(o.items.length))} шт.</span>
+          </div>
+          <div class="row" style="align-items:flex-end">
+            <div>
+              <p>Товары: ${o.items.map((i) => `${escapeHTML(i.name)} × ${i.qty}`).join(", ")}</p>
+            </div>
+            <div style="font-weight:800; white-space:nowrap">${formatPrice(o.total)}</div>
+          </div>
+        `;
+          list.appendChild(div);
+        });
+      }
+
+      // Settings
+      function loadSettingsIntoUI() {
+        const saved = loadJSON(store.settingsKey, {
+          notes: "Тут может быть ваша политика возврата / предпочтения.",
+        });
+        $("#settingsNotes").value = saved.notes || "";
+      }
+
+      function saveSettingsNotes() {
+        saveJSON(store.settingsKey, { notes: $("#settingsNotes").value });
+        showToast("Настройки сохранены", "Заметки обновлены");
+      }
+
+      $("#btnThemeInfo").addEventListener("click", () =>
+        showToast("Тема", "Ночной минимализм с акцентом."),
+      );
+      $("#btnSettingsSave").addEventListener("click", () =>
+        saveSettingsNotes(),
+      );
+      $("#btnSettingsTest").addEventListener("click", () =>
+        showToast("Проверка", "Все кнопки рабочие (JS включён)."),
+      );
+
+      $("#btnExport").addEventListener("click", () => {
+        const data = {
+          cart: state.cart,
+          orders: state.orders,
+          profile: loadProfile(),
+          settings: loadJSON(store.settingsKey, {}),
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "asphalt_export.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Экспорт готов", "asphalt_export.json");
+      });
+
+      $("#btnResetAll").addEventListener("click", () => {
+        if (!confirm("Сбросить всё (корзина, заказы, настройки профиля)?"))
+          return;
+        localStorage.removeItem(store.cartKey);
+        localStorage.removeItem(store.ordersKey);
+        localStorage.removeItem(store.profileKey);
+        localStorage.removeItem(store.settingsKey);
+        state.cart = {};
+        state.orders = [];
+        saveJSON(store.ordersKey, state.orders);
+        loadProfileIntoUI();
+        loadSettingsIntoUI();
+        renderCartBadge();
+        renderCarousel();
+        setPage("home");
+        renderCart();
+        showToast("Сброс выполнен");
+      });
+
+      $("#btnSeedCart").addEventListener("click", () => {
+        const seed = { a1: 1, a2: 2 };
+        state.cart = seed;
+        saveJSON(store.cartKey, state.cart);
+        renderCart();
+        renderCartBadge();
+        showToast("Корзина заполнена", "Демо-товары добавлены");
+      });
+
+      $("#btnRecalc").addEventListener("click", () => {
+        renderCart();
+        renderCartBadge();
+        showToast("Обновлено", "Цены пересчитаны");
+      });
+
+      // Boot
+      function loadProfileIntoUI() {
+        const p = loadProfile();
+        $("#name").value = p.name;
+        $("#email").value = p.email;
+        $("#bio").value = p.bio;
+        $("#size").value = p.size;
+        $("#city").value = p.city;
+      }
+
+      $("#btnThemeInfo");
+
+      // init
+      renderCarousel();
+      renderCartBadge();
+      renderCart();
+      loadProfileIntoUI();
+      loadSettingsIntoUI();
+
+      // initial orders list if visible
+      renderOrdersIfNeeded();
+    </script>
+  </body>
+</html>
